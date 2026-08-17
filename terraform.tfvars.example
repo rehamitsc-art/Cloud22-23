@@ -1,0 +1,39 @@
+###############################################################################
+# Copy to terraform.tfvars (git-ignored) and adjust.
+###############################################################################
+
+project_name = "acme-platform"
+environment  = "dev"
+owner        = "platform-engineering"
+cost_center  = "cc-1042"
+
+aws_region = "eu-west-1"
+vpc_cidr   = "10.20.0.0/16"
+az_count   = 2
+
+enable_nat_gateway         = true
+single_nat_gateway         = true
+enable_flow_logs           = true
+enable_interface_endpoints = true
+
+# Tighten this before exposing anything real.
+allowed_ingress_cidrs = ["0.0.0.0/0"]
+
+enable_compute       = true
+enable_load_balancer = true
+instance_type        = "t3.micro"
+asg_min_size         = 1
+asg_max_size         = 3
+asg_desired_capacity = 2
+
+s3_force_destroy   = false
+log_retention_days = 30
+
+# --- Site-to-site VPN --------------------------------------------------------
+# All values below are placeholders. See docs/ARCHITECTURE.md before enabling.
+enable_vpn                   = false
+vpn_customer_gateway_ip      = "203.0.113.10"
+vpn_customer_gateway_bgp_asn = 65000
+vpn_static_routes_only       = true
+vpn_remote_cidrs             = ["192.168.100.0/24"]
+# Leave PSKs unset so AWS generates them; read them from the downloaded config.

@@ -1,0 +1,39 @@
+###############################################################################
+# Remote backend example
+#
+# Rename to backend.tf and fill in real values, OR keep the block partial and
+# supply values at init time:
+#
+#   terraform init -backend-config=backend.hcl
+#
+# The bucket and DynamoDB table are created by the ./bootstrap stack, which
+# itself uses local state (chicken-and-egg).
+###############################################################################
+
+terraform {
+  backend "s3" {
+    bucket = "REPLACE-tfstate-123456789012-eu-west-1"
+    key    = "acme-platform/dev/terraform.tfstate"
+    region = "eu-west-1"
+
+    # State locking via DynamoDB. This is the widely supported approach.
+    dynamodb_table = "REPLACE-tfstate-locks"
+
+    encrypt    = true
+    kms_key_id = "alias/REPLACE-tfstate"
+
+    # Optional: assume a role in the target account for CI pipelines.
+    # role_arn = "arn:aws:iam::123456789012:role/TerraformExecution"
+  }
+}
+
+###############################################################################
+# Alternative: S3-native locking
+#
+# Recent Terraform versions support lock files held in S3 itself via a
+# `use_lockfile = true` argument, removing the DynamoDB dependency.
+#
+# I cannot confirm the exact minimum Terraform version that introduced this.
+# Verify against the current S3 backend documentation before relying on it:
+#   https://developer.hashicorp.com/terraform/language/backend/s3
+###############################################################################

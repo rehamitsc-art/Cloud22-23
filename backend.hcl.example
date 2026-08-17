@@ -1,0 +1,13 @@
+# Partial backend configuration.
+# Copy to backend.hcl (git-ignored), fill in real values, then:
+#   terraform init -backend-config=backend.hcl
+#
+# The bootstrap stack can generate this for you:
+#   cd bootstrap && terraform output -raw backend_hcl > ../backend.hcl
+
+bucket         = "acme-tfstate-123456789012-eu-west-1"
+key            = "acme-platform/dev/terraform.tfstate"
+region         = "eu-west-1"
+dynamodb_table = "acme-tfstate-locks"
+encrypt        = true
+kms_key_id     = "alias/acme-tfstate"

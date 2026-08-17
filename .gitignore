@@ -1,0 +1,26 @@
+# Terraform state
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl.bak
+
+# Variable files that may hold secrets
+*.tfvars
+!*.tfvars.example
+!envs/dev.tfvars
+!envs/prod.tfvars
+
+# Backend config with account-specific values
+backend.tf
+backend.hcl
+
+# Plan output
+*.tfplan
+crash.log
+crash.*.log
+
+# Editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
